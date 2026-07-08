@@ -1,0 +1,63 @@
+# deck theme contract — the minimal load-bearing fields for render consistency.
+# Fill from (in order of preference): user reference slide > brand assets > neutral defaults.
+# Show the filled contract to the user for approval BEFORE rendering slide 1.
+# Fields marked [neutral] show the zero-config fallback value.
+
+theme_id: neutral-v1              # or e.g. acme-en-v1
+language_default: en              # ko | en | mixed
+
+canvas:
+  width: 1672                     # render size; merge step resizes to final
+  height: 941
+  final: 1920x1080
+  safe_margins: "5% all sides"
+
+palette:                          # validate contrast at intake (~4.5:1 body vs bg)
+  background: "#F5F6F8"           # [neutral] off-white
+  panel: "#FFFFFF"
+  header_bar: "#3D5A73"           # [neutral] slate navy
+  header_text: "#FFFFFF"
+  body_text: "#2D3436"
+  muted_text: "#7F8C8D"
+  accent_emphasis: "#C0392B"      # ONE emphasis phrase per slide only
+  dark_theme: false               # true => screenshot_policy.patch_mode: quad
+
+wordmark:
+  asset_path: null                # [neutral] none — skip wordmark stamping
+  position: top-right
+  max_width_pct: 10
+  polarity_checked: false         # set true after verifying alpha-channel glyphs / dark variant
+
+typography:
+  display_family_describable: "clean geometric sans (Pretendard/Inter-like)"  # what the image model is TOLD
+  patch_font_ko: "/System/Library/Fonts/AppleSDGothicNeo.ttc"                 # what Pillow actually USES
+  patch_font_en: "/System/Library/Fonts/Helvetica.ttc"
+  casing_rule: "sentence case titles; ALL CAPS only in header bars"           # EN casing gate anchor
+
+title_grammar:                    # brand identity — copy the USER's grammar if they have one
+  line_count: 2                   # [neutral] two-line arrow grammar
+  line1: "statement ending with a comma, containing ONE bold phrase in header_bar color"
+  line2: "starts with gray → arrow, containing ONE bold phrase in accent_emphasis"
+
+layout_slots:
+  title_area: top-left
+  takeaway_bar: "» bar near bottom"   # set null if user's grammar has none
+  footnote_strip: "1) … 2) … thin strip under takeaway"
+  page_number: bottom-center, small, EXACTLY once
+
+density_rule: "artifact-dominated body (labeled charts, staged diagrams, tables, LARGE real screenshots); never a row of single-number cards"
+
+screenshot_policy:
+  preserve_real_pixels: true
+  patch_mode: dark-bbox           # dark-bbox | flood | quad (quad when dark_theme)
+
+labels:
+  prototype: { ko: "시제품", en: "PROTOTYPE" }
+  footnote_prefix: "1)"
+
+quality_gates:
+  killer_words_ko: [코드로, 웹훅, 플러그인, 통계청, 캡처, 점수화, 언제나, 친화]
+  killer_words_en: [Recommendation, Infrastructure, Institution, Governance, Efficiency, Acquisition, Comparative]
+  verbatim_strings: []            # names, dates, quotes — ALWAYS Pillow-typeset, never generated
+  numbers_whitelist_required: true
+  terminology_pairs: []           # mixed decks: [[시제품, PROTOTYPE], ...] must stay paired
